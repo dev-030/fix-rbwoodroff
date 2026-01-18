@@ -1,5 +1,6 @@
 
 import Cookies from "js-cookie";
+import { decodeToken } from "./decode_token";
 
 
 export const setTokenInCookies = ({ access, refresh }: { access: string; refresh: string }) => {
@@ -48,3 +49,13 @@ export const getAccessToken = () =>
 
 export const getRefreshToken = () =>
     Cookies.get("refresh_token");
+
+/**
+ * Get and decode the current access token
+ * @returns DecodedToken object or null if token is invalid/missing
+ */
+export const getDecodedAccessToken = () => {
+    const token = getAccessToken();
+    if (!token) return null;
+    return decodeToken(token);
+};

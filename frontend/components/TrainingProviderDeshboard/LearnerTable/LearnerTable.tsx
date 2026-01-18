@@ -62,7 +62,7 @@ export default function LearnerTable() {
     <div className="space-y-6">
       {/* Header: Search + Add Training */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <InputGroup className="bg-white rounded-lg shadow-sm w-full max-w-md">
+        <InputGroup className="bg-white rounded-lg border border-gray-200 w-full max-w-md">
           <InputGroupInput
             placeholder="Search by name, email, or program..."
             value={searchQuery}
@@ -90,7 +90,7 @@ export default function LearnerTable() {
 
       {/* Table */}
       {!isLoading && !isError && (
-        <div className="bg-white rounded-lg shadow-sm border overflow-hidden">
+        <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
           <Table>
             <TableHeader>
               <TableRow>

@@ -13,59 +13,59 @@ import ProgramAnalytics from "../ProgramAnalytics/ProgramAnalytics";
 
 export default function ActivitesTabs() {
   const tablist = [
-    { name: "Learner Overview", icon: <FiUsers />, value: "learner_overview" },
+    { name: "Learner Overview", icon: <FiUsers className="text-xl" />, value: "learner_overview" },
     {
       name: "Program Analytics",
-      icon: <SiSimpleanalytics />,
+      icon: <SiSimpleanalytics className="text-xl" />,
       value: "program_analytics",
     },
     {
       name: "Employer Linkages",
-      icon: <IoBusiness />,
+      icon: <IoBusiness className="text-xl" />,
       value: "employer_linkages",
     },
     {
       name: "Trainings",
-      icon: <MdModelTraining />,
+      icon: <MdModelTraining className="text-xl" />,
       value: "trainings",
     },
   ];
 
   return (
-    <div>
-      <div className="w-full ">
-        <div className=" w-full">
-          <Tabs className="w-full " defaultValue="learner_overview">
-            <div className="flex  flex-row justify-between md:px-4 py-1 w-1/2 mx-auto rounded-full md:w-full  bg-gray-200">
-              {tablist.map((data, index) => (
-                <TabsList className="bg-transparent" key={index}>
-                  <TabsTrigger
-                    className=" rounded-full p-4 cursor-pointer"
-                    value={data.value}
-                  >
-                    <div className="flex text-xl items-center flex-row gap-2">
-                      {data.icon}
-                      <p className="md:text-xs lg:text-lg hidden md:block">{data.name}</p>
-                    </div>
-                  </TabsTrigger>
-                </TabsList>
-              ))}
-            </div>
-            <TabsContent value={"learner_overview"} className="mt-6">
-              <LearnerTable></LearnerTable>
-            </TabsContent>
-            <TabsContent value={"program_analytics"} className="mt-6">
-              <ProgramAnalytics></ProgramAnalytics>
-            </TabsContent>
-            <TabsContent value={"employer_linkages"} className="mt-6">
-              <EmployerList></EmployerList>
-            </TabsContent>
-            <TabsContent value={"trainings"} className="mt-6">
-              <TrainingLists></TrainingLists>
-            </TabsContent>
-          </Tabs>
+    <div className="w-full">
+      <Tabs defaultValue="learner_overview" className="w-full space-y-8">
+        <div className="w-full">
+          <TabsList className="w-full h-auto bg-gray-200 p-1.5 rounded-full grid grid-cols-2 md:grid-cols-4 gap-1">
+            {tablist.map((data, index) => (
+              <TabsTrigger
+                key={index}
+                value={data.value}
+                className="
+                  rounded-full py-3 px-4 flex items-center justify-center gap-2.5
+                  text-sm font-medium text-gray-500 transition-all duration-200
+                  data-[state=active]:bg-white data-[state=active]:text-gray-900 
+                  data-[state=active]:shadow-sm data-[state=active]:font-semibold
+                "
+              >
+                <span>{data.icon}</span>
+                <span className="hidden sm:inline-block">{data.name}</span>
+              </TabsTrigger>
+            ))}
+          </TabsList>
         </div>
-      </div>
+        <TabsContent value={"learner_overview"} className="mt-0 focus-visible:ring-0">
+          <LearnerTable />
+        </TabsContent>
+        <TabsContent value={"program_analytics"} className="mt-0 focus-visible:ring-0">
+          <ProgramAnalytics />
+        </TabsContent>
+        <TabsContent value={"employer_linkages"} className="mt-0 focus-visible:ring-0">
+          <EmployerList />
+        </TabsContent>
+        <TabsContent value={"trainings"} className="mt-0 focus-visible:ring-0">
+          <TrainingLists />
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }

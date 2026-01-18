@@ -77,7 +77,7 @@ const Navbar = ({ onMenuClick }: { onMenuClick?: () => void }) => {
         </div>
         <div className="flex items-center justify-center gap-4">
           <DropdownMenu>
-            <DropdownMenuTrigger className={cn("cursor-pointer ", data?.user_type === "training_provider" ? "2xl:hidden" : "block")}>
+            <DropdownMenuTrigger className="cursor-pointer">
               <Bell fill="black" size={24} className="size-8" />
             </DropdownMenuTrigger>
             <DropdownMenuContent className="max-w-[294px]">

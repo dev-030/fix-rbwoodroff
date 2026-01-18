@@ -57,3 +57,17 @@ export const getDashboardRoute = (token: string): string => {
     }
 };
 
+/**
+ * Validates if the current token's user_type matches the expected user type for a route
+ * @param token - The JWT access token
+ * @param expectedUserType - The expected user type (e.g., "employer", "training_provider", "agency", "admin")
+ * @returns true if user type matches, false otherwise
+ */
+export const validateUserTypeForRoute = (
+    token: string | undefined,
+    expectedUserType: string
+): boolean => {
+    if (!token) return false;
+    const decoded = decodeToken(token);
+    return decoded?.user_type === expectedUserType;
+};

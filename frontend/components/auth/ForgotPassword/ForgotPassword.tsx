@@ -77,7 +77,7 @@ export default function ForgotPassword() {
                     />
                     <Input
                       type="email"
-                      placeholder="Company email"
+                      placeholder="Email"
                       className="border-0 outline-none pl-8 shadow-none rounded-none ring-0 focus:ring-0 focus-visible:ring-0 focus-visible:outline-none focus:border-b-2 focus:border-b-purple-600"
                       {...field}
                     />

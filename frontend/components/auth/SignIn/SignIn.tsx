@@ -48,15 +48,28 @@ export default function SignIn() {
         password: values.password,
       }).unwrap();
 
+      // Give a small delay to ensure cookies are fully written
+      await new Promise(resolve => setTimeout(resolve, 100));
+      
+      // Verify token is readable
       const path = getDashboardRoute(response.access);
-      toast.success("sign-in successfull" , {
-        position : "bottom-center"
-      })
-      router.push(path);
+      
+      if (!path || path === '#') {
+        console.error('[SignIn] Failed to get dashboard route from token');
+        toast.error('Login failed - invalid token');
+        return;
+      }
+
+      toast.success("sign-in successfull", {
+        position: "bottom-center"
+      });
+      
+      // Use replace instead of push to prevent back button issues
+      router.replace(path);
     } catch (error: unknown) {
       const err = error as { data: ErrorResponse }
       const message = getErrorMessage(err.data)
-      console.log(message)
+      console.error('[SignIn] Login error:', message)
       toast.error(message)
       form.setError("root", {
         message: getErrorMessage(err.data) || "Invalid email or password",
@@ -91,7 +104,7 @@ export default function SignIn() {
                       />
                       <Input
                         className="border-0 outline-none pl-8 shadow-none border-b rounded-none ring-0 focus:ring-0 focus:outline-none focus:border-b focus-visible:ring-0 focus-visible:outline-none"
-                        placeholder="Company email"
+                        placeholder="Email"
                         {...field}
                       />
                     </div>

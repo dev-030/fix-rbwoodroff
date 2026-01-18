@@ -26,6 +26,7 @@ export function middleware(req: NextRequest) {
   const decoded = accessToken ? decodeToken(accessToken) : null;
 
   if (accessToken && !decoded) {
+    console.error("[Middleware] Failed to decode access token, logging out");
     return logoutAndRedirect(req);
   }
 
@@ -34,11 +35,21 @@ export function middleware(req: NextRequest) {
     return redirectTo(getDashboardRoute(accessToken), req);
   }
 
+  // Admin dashboard (/dashboard) - check for admin user type
+  if (
+    pathname.startsWith("/dashboard") &&
+    decoded?.user_type !== "admin"
+  ) {
+    console.warn(`[Middleware] Non-admin user (${decoded?.user_type}) attempted to access admin dashboard`);
+    return redirectTo(getDashboardRoute(accessToken!), req);
+  }
+
   
   if (
     pathname.startsWith("/employer-dashboard") &&
     decoded?.user_type !== "employer"
   ) {
+    console.warn(`[Middleware] Non-employer user (${decoded?.user_type}) attempted to access employer dashboard`);
     return redirectTo(getDashboardRoute(accessToken!), req);
   }
 
@@ -46,6 +57,7 @@ export function middleware(req: NextRequest) {
     pathname.startsWith("/training-provider-dashboard") &&
     decoded?.user_type !== "training_provider"
   ) {
+    console.warn(`[Middleware] Non-training-provider user (${decoded?.user_type}) attempted to access training provider dashboard`);
     return redirectTo(getDashboardRoute(accessToken!), req);
   }
 
@@ -53,6 +65,7 @@ export function middleware(req: NextRequest) {
     pathname.startsWith("/agency-dashboard") &&
     decoded?.user_type !== "agency"
   ) {
+    console.warn(`[Middleware] Non-agency user (${decoded?.user_type}) attempted to access agency dashboard`);
     return redirectTo(getDashboardRoute(accessToken!), req);
   }
 
@@ -76,7 +89,7 @@ function redirectTo(path: string, req: NextRequest) {
 }
 
 function logoutAndRedirect(req: NextRequest) {
-  const res = NextResponse.redirect(new URL("/login", req.url));
+  const res = NextResponse.redirect(new URL("/auth/sign-in", req.url));
   res.cookies.delete("access_token");
   res.cookies.delete("refresh_token");
   return res;

@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { Montserrat } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "sonner";
 import { ReduxProvider } from "@/providers/ReduxProvider";
 
-const montserrat = Montserrat({
-  variable: "--font-montserrat",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+  display: 'swap',
 });
 
 export const metadata: Metadata = {
@@ -24,7 +25,7 @@ export default function RootLayout({
        <head>
         <link rel="icon" href="/logo (2).svg" />
       </head>
-      <body className={` ${montserrat.variable} font-montserrat antialiased`}>
+      <body className={`${inter.variable} font-inter antialiased`}>
         <ReduxProvider>
           {children}
           <Toaster position="top-right" richColors />
